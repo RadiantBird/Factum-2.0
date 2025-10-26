@@ -1,0 +1,187 @@
+変数が見つからないとのこと。修正を試みる
+
+Redbird Factum2 % cargo run -- testcases/sqrt.fctm
+   Compiling factum_2 v0.2.5 (/Users/Redbird/Desktop/Projects/Factum2)
+warning: unused import: `Function`
+ --> src/vm_run.rs:1:27
+  |
+1 | use crate::vm_state::{VM, Function, Frame}; 
+  |                           ^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` on by default
+
+warning: unreachable pattern
+   --> src/vm_run.rs:719:17
+    |
+584 |                 Instruction::Smash => {
+    |                 ------------------ matches all the relevant values
+...
+719 |                 Instruction::Smash => {
+    |                 ^^^^^^^^^^^^^^^^^^ no value can reach this
+    |
+    = note: `#[warn(unreachable_patterns)]` on by default
+
+warning: unreachable pattern
+   --> src/vm_run.rs:747:17
+    |
+555 |                 Instruction::Break => {
+    |                 ------------------ matches all the relevant values
+...
+747 |                 Instruction::Break => {
+    |                 ^^^^^^^^^^^^^^^^^^ no value can reach this
+
+warning: unreachable pattern
+   --> src/vm_run.rs:818:17
+    |
+818 |                 _ => {
+    |                 ^ no value can reach this
+    |
+note: multiple earlier patterns match some of the same values
+   --> src/vm_run.rs:818:17
+    |
+104 |                 Instruction::FuncEnd => {
+    |                 -------------------- matches some of the same values
+...
+116 |                 Instruction::NewTable => {
+    |                 --------------------- matches some of the same values
+...
+121 |                 Instruction::PushStr(s) => {
+    |                 ----------------------- matches some of the same values
+...
+124 |                 Instruction::PushInt(i) => {
+    |                 ----------------------- matches some of the same values
+...
+818 |                 _ => {
+    |                 ^ ...and 36 other patterns collectively make this unreachable
+
+warning: variants `ForInit`, `ForCond`, `ForStep`, and `ForEnd` are never constructed
+  --> src/compiler.rs:44:5
+   |
+ 6 | pub enum Instruction {
+   |          ----------- variants in this enum
+...
+44 |     ForInit,
+   |     ^^^^^^^
+45 |     ForCond, 
+   |     ^^^^^^^
+46 |     ForStep, 
+   |     ^^^^^^^
+47 |     ForEnd,
+   |     ^^^^^^
+   |
+   = note: `Instruction` has derived impls for the traits `Clone` and `Debug`, but these are intentionally ignored during dead code analysis
+   = note: `#[warn(dead_code)]` on by default
+
+warning: hiding a lifetime that's elided elsewhere is confusing
+  --> src/vm_run.rs:54:25
+   |
+54 |     fn get_var_mut_info(&mut self, name: &str) -> Option<VarScope> {
+   |                         ^^^^^^^^^                        -------- the same lifetime is hidden here
+   |                         |
+   |                         the lifetime is elided here
+   |
+   = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+   = note: `#[warn(mismatched_lifetime_syntaxes)]` on by default
+help: use `'_` for type paths
+   |
+54 |     fn get_var_mut_info(&mut self, name: &str) -> Option<VarScope<'_>> {
+   |                                                                  ++++
+
+warning: `factum_2` (bin "factum_2") generated 6 warnings (run `cargo fix --bin "factum_2"` to apply 1 suggestion)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1.02s
+     Running `target/debug/factum_2 testcases/sqrt.fctm`
+Current dir: "/Users/Redbird/Desktop/Projects/Factum2"
+--- Running file: testcases/sqrt.fctm ---
+bytecode:
+FuncStart("abs", 17)
+StoreVar("num")
+LoadVar("num")
+PushInt(0)
+Gt
+IfStart
+LoadVar("num")
+ReturnVal
+IfElse
+LoadVar("num")
+PushInt(0)
+PushInt(1)
+Sub
+Mul
+ReturnVal
+IfEnd
+FuncEnd
+FuncStart("sqrt", 58)
+StoreVar("S")
+StoreVar("tol")
+StoreVar("max")
+LoadVar("S")
+PushInt(2)
+Div
+StoreVar("x")
+PushInt(0)
+StoreVar("i")
+WhileStart
+LoadVar("i")
+LoadVar("max")
+Leq
+LoadVar("x")
+LoadVar("S")
+LoadVar("x")
+Div
+Add
+PushInt(2)
+Div
+StoreVar("x_next")
+LoadVar("x")
+LoadVar("x_next")
+Sub
+StoreVar("t")
+LoadVar("t")
+Call("abs", 1)
+LoadVar("tol")
+Lt
+IfStart
+PushStr("break triggered\n")
+Print
+Break
+IfEnd
+LoadVar("x_next")
+StoreVar("x")
+LoadVar("x")
+Print
+PushStr("\n")
+Print
+LoadVar("i")
+PushInt(1)
+Add
+StoreVar("i")
+LoadVar("i")
+LoadVar("max")
+Leq
+WhileEnd
+PushStr("x = ")
+Print
+LoadVar("x")
+Print
+PushStr("\n")
+Print
+LoadVar("x")
+ReturnVal
+FuncEnd
+PushInt(2)
+StoreVar("y")
+LoadVar("y")
+PushReal(0.0001)
+PushInt(100)
+Call("sqrt", 3)
+StoreVar("result")
+LoadVar("result")
+Print
+PushStr("\n")
+Print
+result:
+
+thread 'main' panicked at src/vm_run.rs:165:29:
+StoreVar (in-func): missing value on stack for S
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+Redbird Factum2 % 

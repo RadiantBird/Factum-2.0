@@ -1,0 +1,58 @@
+-- filepath: /Users/Redbird/Desktop/Projects/Factum2/src/testc.fctm
+
+-- 二項演算が正しくスタックされて実行されるかをテストする
+
+--printf関数を定義
+func printf(string message, bool condition):
+    print(message)
+    print(" ")
+    print(condition)
+    print("\n")
+end
+
+func test_binary_operations():
+    -- 加算テスト
+    int a = 5
+    int b = 3
+    int sum = a + b
+    printf("加算テスト:", sum == 8) -- trueを期待
+
+    -- 減算テスト
+    int diff = a - b
+    printf("減算テスト:", diff == 2) -- trueを期待
+
+    -- 乗算テスト
+    int prod = a * b
+    printf("乗算テスト:", prod == 15) -- trueを期待
+
+    -- 除算テスト
+    real div = a / b
+    printf("除算テスト:", div == 1.6666666666666667) -- trueを期待
+
+    -- 剰余テスト
+    int mod = a % b
+    printf("剰余テスト:", mod == 2) -- trueを期待
+
+    -- べき乗テスト
+    int power = a ^ b
+    printf("べき乗テスト:", power == 125) -- trueを期待
+
+    -- 比較演算子テスト
+    printf("比較テスト (a > b):", a > b) -- trueを期待
+    printf("比較テスト (a < b):", a < b) -- falseを期待
+    printf("比較テスト (a == b):", a == b) -- falseを期待
+    printf("比較テスト (a != b):", a != b) -- trueを期待
+    printf("比較テスト (a >= b):", a >= b) -- trueを期待
+    printf("比較テスト (a <= b):", a <= b) -- falseを期待
+
+    -- 論理演算子テスト
+    bool x = true
+    bool y = false
+    printf("論理テスト (x and y):", x and y) -- falseを期待
+    printf("論理テスト (x or y):", x or y) -- trueを期待
+    printf("論理テスト (not x):", not x) -- falseを期待
+
+end
+
+-- テスト関数を実行
+test_binary_operations()

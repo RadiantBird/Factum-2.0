@@ -1,0 +1,7 @@
+[package]
+name = "factum_2"      # プロジェクト名
+version = "0.2.5"       # バージョン
+edition = "2021"        # Rust のエディション（2021 が今は標準）
+
+[dependencies]
+# ここに外部クレートを書く（今はなしでOK）

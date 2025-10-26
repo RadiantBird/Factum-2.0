@@ -1,0 +1,13 @@
+print(1 + 1 + 1) -- 3を期待
+print("\n")
+print("Hello, " + "World!\n") -- "Hello, World!"を期待
+print("ABC" + "DEF" + "GHI\n") -- "ABCDEFGHI"を期待
+print(10 - 2 - 3) -- 5を期待
+print("\n")
+print(2 * 3 * 4) -- 24を期待
+print("\n")
+print(20 / 2 / 2) -- 5を期待
+print("\n")
+print(20 % 6 % 4) -- 2を期待
+print("\n")
+print(2 ^ 3 ^ 2) -- 512を期待

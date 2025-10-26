@@ -1,0 +1,25 @@
+--テーブル関連をテストするコード
+table t = {
+    a = 10,
+    b = 20,
+    c = "Hello",
+    d = true
+}
+
+print(t.a)        -- 10を期待
+print("\n")
+print(t.b)        -- 20を期待
+print("\n")
+print(t.c)        -- "Hello"を期待
+print("\n")
+print(t.d)        -- trueを期待
+print("\n")
+
+--ここまでOK
+--テーブルの要素を更新する
+t["a"] = 15 --エラー解決！
+t.c = "World"
+print(t.a)        -- 15を期待
+print("\n")
+print(t.c)        -- "World"を期待
+print("\n")

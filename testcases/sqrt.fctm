@@ -1,0 +1,31 @@
+func abs(real num):
+    if num > 0:
+        return num
+    else:
+        return num * -1
+    end
+end
+
+func sqrt(real S, real tol, int max):
+    real x = S / 2
+    for int i = 0, max:
+        real x_next = (x + S / x) / 2
+        real t = x - x_next
+        if abs(t) < tol:
+            print("break triggered\n")
+            break
+        end
+        x = x_next
+        print(x)
+        print("\n")
+    end
+    print("x = ")
+    print(x)-- xの値を確認(デバッグ用)
+    print("\n")
+    return x
+end
+
+real y = 2
+real result = sqrt(y, 0.0001, 100)
+print(result)  -- 約1.4142を期待
+print("\n")
